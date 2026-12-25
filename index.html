@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChurchFinder | Find a Church to Call Home</title>
+
+<style>
+:root {
+  --cream: #faf5ed;
+  --card: #fffdf8;
+  --brown: #321f19;
+  --muted: #796961;
+  --orange: #d99a4d;
+  --border: #e5d9cb;
+  --soft: #eee5db;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  padding: 17px 5%;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+nav button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 11px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 30px;
+}
+
+nav button.active,
+nav button:hover {
+  background: var(--orange);
+  color: var(--brown);
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 35px 22px 70px;
+}
+
+section {
+  display: none;
+}
+
+section.active {
+  display: block;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 0 65px;
+}
+
+.eyebrow {
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+}
+
+.hero h1 {
+  font-size: clamp(43px, 8vw, 68px);
+  line-height: 1.1;
+  margin: 35px 0 22px;
+}
+
+.orange {
+  color: var(--orange);
+}
+
+.description {
+  font-size: 19px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 650px;
+  margin: auto;
+}
+
+.search {
+  display: flex;
+  gap: 12px;
+  max-width: 620px;
+  margin: 45px auto 0;
+}
+
+input, select {
+  width: 100%;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--card);
+  color: var(--brown);
+  font-size: 16px;
+}
+
+button.primary {
+  background: var(--orange);
+  color: var(--brown);
+  border: none;
+  border-radius: 15px;
+  padding: 15px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.primary:hover {
+  opacity: .85;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 27px;
+  margin: 25px 0;
+  box-shadow: 0 3px 7px #3c25120c;
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+.page-title {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.small-label {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.quiz-question {
+  margin: 25px 0;
+}
+
+.quiz-question label {
+  display: block;
+  margin: 12px 0;
+  padding: 16px;
+  background: #f9f4ed;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+.quiz-question label:has(input:checked) {
+  border-color: var(--orange);
+  background: #f5e7d2;
+}
+
+.quiz-question input {
+  width: auto;
+  margin-right: 10px;
+}
+
+.verse {
+  border-left: 3px solid #b9a69b;
+  padding-left: 18px;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+a {
+  color: #95612e;
+}
+
+.result {
+  display: none;
+  padding: 22px;
+  border-radius: 18px;
+  background: #f3e9dc;
+  margin-top: 25px;
+}
+
+@media(max-width: 550px) {
+  nav {
+    justify-content: center;
+  }
+
+  .logo {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 5px;
+  }
+
+  nav button {
+    padding: 9px 7px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-top: 50px;
+  }
+
+  .search {
+    flex-direction: column;
+  }
+
+  .card {
+    padding: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <div class="logo">ChurchFinder</div>
+  <button class="active" onclick="showPage('home',this)">⌂ Home</button>
+  <button onclick="showPage('churches',this)"> Find Churches</button>
+  <button onclick="showPage('bible',this)"> Bible</button>
+  <button onclick="showPage('gospel',this)"> Gospel</button>
+  <button onclick="showPage('quiz',this)"> Church Match</button>
+</nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <p class="eyebrow">Christian Churches · Near You</p>
+
+    <h1>Find a church to call <span class="orange">home.</span></h1>
+
+    <p class="description">
+      One tap to discover Christian churches nearby —
+      with phone, website, directions, and hours,
+      all in one place.
+    </p>
+
+    <div class="search">
+      <input id="homeZip" placeholder="Enter city or ZIP code">
+      <button class="primary" onclick="searchChurches('homeZip')">⌕ Search</button>
+    </div>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <h2>Find your church community.</h2>
+    <p>
+      Whether you're new to Christianity, growing in
+      your faith, or looking for a new church family,
+      there's a place for you.
+    </p>
+    <button class="primary" onclick="showPage('quiz',document.querySelectorAll('nav button')[4])">
+      Find My Church Match →
+    </button>
+  </div>
+</section>
+
+<!-- FIND CHURCHES -->
+<section id="churches">
+  <p class="eyebrow">Discover Your Community</p>
+  <h1 class="page-title">Find a Church</h1>
+  <p class="description">
+    Enter your city or ZIP code to discover
+    Christian churches nearby.
+  </p>
+
+  <div class="card">
+    <label class="small-label">City or ZIP Code</label>
+    <input id="churchZip" placeholder="Example: 85212">
+    <br><br>
+    <button class="primary" onclick="searchChurches('churchZip')">
+      Search Churches →
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Looking for a church?</h2>
+    <p>
+      Explore local Christian churches, compare
+      communities, and find a place where you
+      can grow closer to Jesus.
+    </p>
+  </div>
+</section>
+
+<!-- BIBLE -->
+<section id="bible">
+  <p class="eyebrow">Holy Bible</p>
+  <h1 class="page-title">Read the Bible</h1>
+  <p class="description">
+    Choose a book, chapter, and Bible translation
+    to read God's Word.
+  </p>
+
+  <div class="card">
+    <label class="small-label">Book</label>
+    <select id="book"></select>
+
+    <br><br>
+
+    <label class="small-label">Chapter</label>
+    <input id="chapter" type="number" min="1" value="1">
+
+    <br><br>
+
+    <label class="small-label">Bible Translation</label>
+    <select id="version">
+      <option value="KJV">KJV</option>
+      <option value="NIV">NIV</option>
+      <option value="NLT">NLT</option>
+      <option value="ESV">ESV</option>
+      <option value="CSB">CSB</option>
+    </select>
+
+    <br><br>
+
+    <button class="primary" onclick="openBible()">
+      Read Chapter →
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Grow in God's Word.</h2>
+    <p>
+      Spend time reading Scripture, learning about
+      Jesus, and growing in your relationship with God.
+    </p>
+  </div>
+</section>
+
+<!-- GOSPEL -->
+<section id="gospel">
+  <div style="text-align:center;padding:35px 0">
+    <p class="eyebrow">✝ Good News</p>
+    <h1 class="page-title">The Gospel of Jesus Christ</h1>
+    <p class="description">
+      The most important news in history,
+      summarized in five truths.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2><span class="orange">01</span> God created you and loves you</h2>
+    <p>
+      God made you on purpose, for a relationship
+      with Him. He is holy, perfectly good, and
+      the source of all life and joy.
+    </p>
+    <div class="verse">
+      "So God created man in his own image."
+      <br>— Genesis 1:27
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="orange">02</span> We are all broken by sin</h2>
+    <p>
+      Every one of us has turned away from God.
+      Sin separates us from a holy God and brings
+      brokenness into the world.
+    </p>
+    <div class="verse">
+      "For all have sinned, and come short
+      of the glory of God."
+      <br>— Romans 3:23
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="orange">03</span> Jesus paid the price for you</h2>
+    <p>
+      God did not leave us in our brokenness.
+      Jesus, God's Son, lived the perfect life
+      we couldn't, died on the cross in our place,
+      and rose from the grave on the third day.
+    </p>
+    <div class="verse">
+      "But God commendeth his love toward us,
+      in that, while we were yet sinners,
+      Christ died for us."
+      <br>— Romans 5:8
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="orange">04</span> Salvation is a free gift — receive it by faith</h2>
+    <p>
+      You can't earn it and you don't have to.
+      Turn from your sin (repent), trust Jesus
+      as your Savior and Lord, and receive new
+      life as a child of God.
+    </p>
+    <div class="verse">
+      "For by grace are ye saved through faith;
+      and that not of yourselves: it is the gift of God."
+      <br>— Ephesians 2:8–9
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="orange">05</span> Walk with Jesus, every day</h2>
+    <p>
+      The Christian life starts the moment you
+      trust Jesus — and continues for the rest
+      of your life. Read God's Word, pray, get
+      baptized, and join a Bible-believing local church.
+    </p>
+    <div class="verse">
+      "I am come that they might have life,
+      and that they might have it more abundantly."
+      <br>— John 10:10
+    </div>
+  </div>
+</section>
+
+<!-- CHURCH MATCH -->
+<section id="quiz">
+  <p class="eyebrow">Find Your Community</p>
+  <h1 class="page-title">Find Your Church Match</h1>
+  <p class="description">
+    Answer five quick questions and discover
+    churches that match your preferences.
+  </p>
+
+  <form id="churchQuiz" class="card">
+
+    <div class="quiz-question">
+      <h3>1. What church size feels most like home?</h3>
+      <label><input type="radio" name="size" value="Small" required> Small — Under 100 people</label>
+      <label><input type="radio" name="size" value="Medium"> Medium — 100–500 people</label>
+      <label><input type="radio" name="size" value="Large"> Large — 500–2000 people</label>
+      <label><input type="radio" name="size" value="Mega"> Mega — 2000+ people</label>
+    </div>
+
+    <div class="quiz-question">
+      <h3>2. What worship style do you prefer?</h3>
+      <label><input type="radio" name="worship" value="Contemporary" required> Contemporary — Modern worship music</label>
+      <label><input type="radio" name="worship" value="Traditional"> Traditional — Hymns and classic worship</label>
+      <label><input type="radio" name="worship" value="Blended"> Blended — A mix of both</label>
+      <label><input type="radio" name="worship" value="No preference"> No preference</label>
+    </div>
+
+    <div class="quiz-question">
+      <h3>3. Do you have a denomination preference?</h3>
+      <label><input type="radio" name="denomination" value="Non-denominational" required> Non-denominational</label>
+      <label><input type="radio" name="denomination" value="Baptist"> Baptist</label>
+      <label><input type="radio" name="denomination" value="Methodist"> Methodist</label>
+      <label><input type="radio" name="denomination" value="Presbyterian"> Presbyterian</label>
+      <label><input type="radio" name="denomination" value="Pentecostal"> Pentecostal</label>
+      <label><input type="radio" name="denomination" value="Other"> Other</label>
+      <label><input type="radio" name="denomination" value="No preference"> No preference</label>
+    </div>
+
+    <div class="quiz-question">
+      <h3>4. How important are youth and young adult programs?</h3>
+      <label><input type="radio" name="youth" value="Very important" required> Very important</label>
+      <label><input type="radio" name="youth" value="Somewhat important"> Somewhat important</label>
+      <label><input type="radio" name="youth" value="Not important"> Not important</label>
+    </div>
+
+    <div class="quiz-question">
+      <h3>5. How important are Bible study opportunities?</h3>
+      <label><input type="radio" name="bibleStudy" value="Very important" required> Very important</label>
+      <label><input type="radio" name="bibleStudy" value="Somewhat important"> Somewhat important</label>
+      <label><input type="radio" name="bibleStudy" value="Not important"> Not important</label>
+    </div>
+
+    <div class="quiz-question">
+      <h3>Where are you looking for a church?</h3>
+      <input id="quizZip" placeholder="Enter your city or ZIP code" required>
+    </div>
+
+    <button class="primary" type="submit" style="width:100%">
+      Find My Church Match →
+    </button>
+
+    <div id="quizResult" class="result">
+      <h2>Your Church Match!</h2>
+      <p id="resultText"></p>
+      <button type="button" class="primary" onclick="openQuizResults()">
+        Explore Matching Churches →
+      </button>
+    </div>
+
+  </form>
+</section>
+
+</main>
+
+<footer>
+  <p>Built with care and faith.</p>
+  <p>ChurchFinder · Helping people find a church to call home.</p>
+</footer>
+
+<script>
+
+// NAVIGATION
+function showPage(page, button) {
+  document.querySelectorAll('main section').forEach(section => {
+    section.classList.remove('active');
+  });
+
+  document.getElementById(page).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  if (button) button.classList.add('active');
+
+  window.scrollTo(0, 0);
+}
+
+// CHURCH SEARCH
+function searchChurches(inputId) {
+  const location = document.getElementById(inputId).value.trim();
+
+  if (!location) {
+    alert("Please enter a city or ZIP code.");
+    return;
+  }
+
+  const url = "https://www.google.com/maps/search/" +
+    encodeURIComponent("Christian churches near " + location);
+
+  window.open(url, "_blank");
+}
+
+// BIBLE BOOKS
+const books = [
+  "Genesis","Exodus","Leviticus","Numbers","Deuteronomy",
+  "Joshua","Judges","Ruth","1 Samuel","2 Samuel",
+  "1 Kings","2 Kings","1 Chronicles","2 Chronicles",
+  "Ezra","Nehemiah","Esther","Job","Psalms","Proverbs",
+  "Ecclesiastes","Song of Solomon","Isaiah","Jeremiah",
+  "Lamentations","Ezekiel","Daniel","Hosea","Joel",
+  "Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk",
+  "Zephaniah","Haggai","Zechariah","Malachi",
+  "Matthew","Mark","Luke","John","Acts","Romans",
+  "1 Corinthians","2 Corinthians","Galatians","Ephesians",
+  "Philippians","Colossians","1 Thessalonians",
+  "2 Thessalonians","1 Timothy","2 Timothy","Titus",
+  "Philemon","Hebrews","James","1 Peter","2 Peter",
+  "1 John","2 John","3 John","Jude","Revelation"
+];
+
+const bookSelect = document.getElementById("book");
+
+books.forEach(book => {
+  const option = document.createElement("option");
+  option.value = book;
+  option.textContent = book;
+  bookSelect.appendChild(option);
+});
+
+bookSelect.value = "John";
+
+function openBible() {
+  const book = document.getElementById("book").value;
+  const chapter = document.getElementById("chapter").value;
+  const version = document.getElementById("version").value;
+
+  if (!chapter || Number(chapter) < 1) {
+    alert("Please enter a valid chapter.");
+    return;
+  }
+
+  const passage = encodeURIComponent(book + " " + chapter);
+  const url = "https://www.biblegateway.com/passage/?search=" +
+    passage + "&version=" + version;
+
+  window.open(url, "_blank");
+}
+
+// CHURCH MATCH QUIZ
+let quizAnswers = {};
+
+document.getElementById("churchQuiz").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const formData = new FormData(this);
+
+  quizAnswers = {
+    size: formData.get("size"),
+    worship: formData.get("worship"),
+    denomination: formData.get("denomination"),
+    youth: formData.get("youth"),
+    bibleStudy: formData.get("bibleStudy"),
+    location: document.getElementById("quizZip").value.trim()
+  };
+
+  document.getElementById("resultText").textContent =
+    "Your preferences are saved! Search for Christian churches near " +
+    quizAnswers.location + " and compare them with your answers.";
+
+  document.getElementById("quizResult").style.display = "block";
+
+  document.getElementById("quizResult").scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
+function openQuizResults() {
+  const location = quizAnswers.location;
+
+  const url = "https://www.google.com/maps/search/" +
+    encodeURIComponent("Christian churches near " + location);
+
+  window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
